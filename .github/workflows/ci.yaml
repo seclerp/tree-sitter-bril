@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install tree-sitter CLI
+        run: npm install -g tree-sitter-cli@0.27.2
+
+      - name: Corpus tests
+        run: tree-sitter test
+
+      - name: Generated parser matches grammar.js
+        run: |
+          tree-sitter generate
+          if ! git diff --quiet -- src/; then
+            echo "::error::src/ is stale. Run 'tree-sitter generate' and commit the result."
+            git diff --stat -- src/
+            exit 1
+          fi
