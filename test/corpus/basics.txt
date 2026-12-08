@@ -1,0 +1,101 @@
+==================
+Function with value and effect instructions
+==================
+
+@main {
+  v0: int = const 1;
+  v1: int = const 2;
+  v2: int = add v0 v1;
+  print v2;
+}
+
+---
+
+(program
+  (function
+    (function_name)
+    (block
+      (instruction
+        (value_instruction
+          (identifier)
+          (type
+            (identifier))
+          (identifier)
+          (literal
+            (integer))))
+      (instruction
+        (value_instruction
+          (identifier)
+          (type
+            (identifier))
+          (identifier)
+          (literal
+            (integer))))
+      (instruction
+        (value_instruction
+          (identifier)
+          (type
+            (identifier))
+          (identifier)
+          (identifier)
+          (identifier)))
+      (instruction
+        (effect_instruction
+          (identifier)
+          (identifier))))))
+
+==================
+Label definitions
+==================
+
+@main() {
+.test:
+  a: int = const 0;
+}
+
+---
+
+(program
+  (function
+    (function_name)
+    (parameters)
+    (block
+      (label_definition
+        (label))
+      (instruction
+        (value_instruction
+          (identifier)
+          (type
+            (identifier))
+          (identifier)
+          (literal
+            (integer)))))))
+
+==================
+Typed and untyped destinations
+==================
+
+@f {
+  a: int = const 1;
+  b = id a;
+}
+
+---
+
+(program
+  (function
+    (function_name)
+    (block
+      (instruction
+        (value_instruction
+          (identifier)
+          (type
+            (identifier))
+          (identifier)
+          (literal
+            (integer))))
+      (instruction
+        (value_instruction
+          (identifier)
+          (identifier)
+          (identifier))))))

@@ -1,0 +1,21 @@
+{
+  "grammars": [
+    {
+      "name": "bril",
+      "camelcase": "Bril",
+      "scope": "source.bril",
+      "file-types": [
+        "bril"
+      ],
+      "highlights": "queries/highlights.scm"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "MIT",
+    "description": "Tree-sitter grammar for the Bril text format",
+    "links": {
+      "repository": "https://github.com/seclerp/tree-sitter-bril"
+    }
+  }
+}

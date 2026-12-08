@@ -1,0 +1,40 @@
+==================
+Import with list and alias
+==================
+
+from "foo" import @bar, @baz as @bop;
+
+---
+
+(program
+  (import
+    (string)
+    (imported_function
+      (function_name))
+    (imported_function
+      (function_name)
+      (function_name))))
+
+==================
+Multiple imports
+==================
+
+from "foo" import @bar, @baz;
+from "lib/io" import @put as @print_int, @get;
+
+---
+
+(program
+  (import
+    (string)
+    (imported_function
+      (function_name))
+    (imported_function
+      (function_name)))
+  (import
+    (string)
+    (imported_function
+      (function_name)
+      (function_name))
+    (imported_function
+      (function_name))))

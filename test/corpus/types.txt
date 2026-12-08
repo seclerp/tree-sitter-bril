@@ -1,0 +1,68 @@
+==================
+Parameters and return types
+==================
+
+@sum(a: int, b: int): int {
+  ret;
+}
+
+---
+
+(program
+  (function
+    (function_name)
+    (parameters
+      (parameter
+        (identifier)
+        (type
+          (identifier)))
+      (parameter
+        (identifier)
+        (type
+          (identifier))))
+    (type
+      (identifier))
+    (block
+      (instruction
+        (effect_instruction
+          (identifier))))))
+
+==================
+Nested pointer types
+==================
+
+@main(argc: int, argv: ptr<ptr<char>>) {
+  p: ptr<float> = alloc argc;
+}
+
+---
+
+(program
+  (function
+    (function_name)
+    (parameters
+      (parameter
+        (identifier)
+        (type
+          (identifier)))
+      (parameter
+        (identifier)
+        (type
+          (pointer_type
+            (identifier)
+            (type
+              (pointer_type
+                (identifier)
+                (type
+                  (identifier))))))))
+    (block
+      (instruction
+        (value_instruction
+          (identifier)
+          (type
+            (pointer_type
+              (identifier)
+              (type
+                (identifier))))
+          (identifier)
+          (identifier))))))

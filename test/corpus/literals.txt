@@ -1,0 +1,194 @@
+==================
+All literal kinds
+==================
+
+@f {
+  v0: int = const 4;
+  v1: float = const -3.5;
+  v2: char = const 'x';
+  v3: bool = const true;
+  v4: bool = const false;
+  v5: float = const .5;
+}
+
+---
+
+(program
+  (function
+    (function_name)
+    (block
+      (instruction
+        (value_instruction
+          (identifier)
+          (type
+            (identifier))
+          (identifier)
+          (literal
+            (integer))))
+      (instruction
+        (value_instruction
+          (identifier)
+          (type
+            (identifier))
+          (identifier)
+          (literal
+            (float))))
+      (instruction
+        (value_instruction
+          (identifier)
+          (type
+            (identifier))
+          (identifier)
+          (literal
+            (character))))
+      (instruction
+        (value_instruction
+          (identifier)
+          (type
+            (identifier))
+          (identifier)
+          (literal
+            (boolean))))
+      (instruction
+        (value_instruction
+          (identifier)
+          (type
+            (identifier))
+          (identifier)
+          (literal
+            (boolean))))
+      (instruction
+        (value_instruction
+          (identifier)
+          (type
+            (identifier))
+          (identifier)
+          (literal
+            (float)))))))
+
+==================
+Control flow with labels
+==================
+
+@main {
+.start:
+  v0: int = const 0;
+  v1: bool = lt v0 v0;
+  br v1 .then .else;
+.then:
+  jmp .start;
+.else:
+  ret;
+}
+
+---
+
+(program
+  (function
+    (function_name)
+    (block
+      (label_definition
+        (label))
+      (instruction
+        (value_instruction
+          (identifier)
+          (type
+            (identifier))
+          (identifier)
+          (literal
+            (integer))))
+      (instruction
+        (value_instruction
+          (identifier)
+          (type
+            (identifier))
+          (identifier)
+          (identifier)
+          (identifier)))
+      (instruction
+        (effect_instruction
+          (identifier)
+          (identifier)
+          (label)
+          (label)))
+      (label_definition
+        (label))
+      (instruction
+        (effect_instruction
+          (identifier)
+          (label)))
+      (label_definition
+        (label))
+      (instruction
+        (effect_instruction
+          (identifier))))))
+
+==================
+Calls, dotted variables, and comments
+==================
+
+# standalone comment
+@sum(a: int, b: int): int {
+  c: int = add a b;
+  ret c; # trailing comment
+}
+@main {
+  v4: int = call @sum v4 v4;
+  call @sum v4 v4;
+  set v0.shadow v4;
+}
+
+---
+
+(program
+  (comment)
+  (function
+    (function_name)
+    (parameters
+      (parameter
+        (identifier)
+        (type
+          (identifier)))
+      (parameter
+        (identifier)
+        (type
+          (identifier))))
+    (type
+      (identifier))
+    (block
+      (instruction
+        (value_instruction
+          (identifier)
+          (type
+            (identifier))
+          (identifier)
+          (identifier)
+          (identifier)))
+      (instruction
+        (effect_instruction
+          (identifier)
+          (identifier)))
+      (comment)))
+  (function
+    (function_name)
+    (block
+      (instruction
+        (value_instruction
+          (identifier)
+          (type
+            (identifier))
+          (identifier)
+          (function_name)
+          (identifier)
+          (identifier)))
+      (instruction
+        (effect_instruction
+          (identifier)
+          (function_name)
+          (identifier)
+          (identifier)))
+      (instruction
+        (effect_instruction
+          (identifier)
+          (identifier)
+          (identifier))))))
